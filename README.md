@@ -81,6 +81,8 @@ pytest
 
 57 tests (last run 2026-12-01: 57 passed) with pytest 9.2.0. The XLSX samples used by the tests are checked in; `python scripts/make_xlsx_samples.py` regenerates `samples/orders-invalid.xlsx` and `samples/orders-formula.xlsx` deterministically.
 
+CI: `.github/workflows/tests.yml` runs the tests and the `--expect` self-check on Python 3.11 and 3.14 (not run yet — no remote).
+
 ## Limitations
 
 - XLSX input reads the first worksheet only.
