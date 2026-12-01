@@ -1,0 +1,9 @@
+{
+  "required": ["shipment_id", "ship_date", "delivery_date", "weight_kg", "declared_kg"],
+  "date_formats": {"ship_date": "%Y-%m-%d", "delivery_date": "%Y-%m-%d"},
+  "types": {"weight_kg": "number", "declared_kg": "number"},
+  "cross_field": [
+    {"rule": "less_or_equal", "left": "ship_date", "right": "delivery_date", "as": "date"},
+    {"rule": "less_or_equal", "left": "weight_kg", "right": "declared_kg", "as": "number"}
+  ]
+}

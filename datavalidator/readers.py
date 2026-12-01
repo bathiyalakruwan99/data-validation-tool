@@ -1,8 +1,9 @@
-"""Read CSV or the first worksheet of an XLSX file, preserving physical row numbers."""
+"""Stream CSV or the first XLSX worksheet with physical row numbers and size limits."""
 
 import csv
 from collections.abc import Iterator
 from datetime import date, datetime, time
+from decimal import Decimal
 from pathlib import Path
 from xml.etree.ElementTree import ParseError
 from zipfile import BadZipFile
@@ -10,15 +11,36 @@ from zipfile import BadZipFile
 from openpyxl import load_workbook
 from openpyxl.utils.exceptions import InvalidFileException
 
+from .rules import DEFAULT_MAX_FILE_MB, DEFAULT_MAX_ROWS
 
-def read_file(path: str | Path) -> Iterator[tuple[int, list[str]]]:
-    suffix = Path(path).suffix.lower()
+
+def read_file(
+    path: str | Path,
+    *,
+    max_rows: int = DEFAULT_MAX_ROWS,
+    max_file_mb: Decimal = DEFAULT_MAX_FILE_MB,
+) -> Iterator[tuple[int, list[str]]]:
+    """Check file size in MiB before opening and count data rows after the header."""
+    path = Path(path)
+    suffix = path.suffix.lower()
     if suffix == ".csv":
-        yield from read_csv(path)
+        reader = read_csv
     elif suffix == ".xlsx":
-        yield from read_xlsx(path)
+        reader = read_xlsx
     else:
         raise ValueError(f"Unsupported input extension: {suffix or '(none)'}. Expected .csv or .xlsx.")
+
+    if Decimal(path.stat().st_size) / (1024 * 1024) > max_file_mb:
+        raise ValueError(f"Input file exceeds max_file_mb ({max_file_mb} MiB).")
+
+    rows = reader(path)
+    try:
+        for record, row in enumerate(rows):
+            if record > max_rows:
+                raise ValueError(f"Input exceeds max_rows ({max_rows} data rows).")
+            yield row
+    finally:
+        rows.close()
 
 
 def read_csv(path: str | Path) -> Iterator[tuple[int, list[str]]]:
