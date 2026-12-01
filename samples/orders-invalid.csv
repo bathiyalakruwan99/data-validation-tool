@@ -1,0 +1,5 @@
+order_id,customer,quantity,email
+ORD-001,Customer A,10,a@example.com
+ORD-002,,5,b@example.com
+ORD-003,Customer C,-2,c@example.com
+ORD-001,Customer D,20,invalid-email

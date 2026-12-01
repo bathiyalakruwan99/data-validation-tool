@@ -1,0 +1,3 @@
+[{"record":2,"row":3,"column":"customer","rule":"required"},
+ {"record":3,"row":4,"column":"quantity","rule":"minimum"},{"record":4,"row":5,"column":"order_id","rule":"unique"},
+ {"record":4,"row":5,"column":"email","rule":"format:email"}]

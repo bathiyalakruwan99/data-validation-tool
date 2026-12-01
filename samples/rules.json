@@ -1,0 +1,3 @@
+{"required": ["order_id","customer","quantity","email"], "unique": ["order_id"],
+ "duplicate_policy": "subsequent", "types": {"quantity": "integer"}, "minimum": {"quantity": 1},
+ "formats": {"email": "email"}}
