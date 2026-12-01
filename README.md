@@ -1,6 +1,6 @@
 # data-validation-tool
 
-A command-line tool that validates CSV and XLSX files against a JSON rules file and reports every problem with the exact cell it came from.
+A command-line tool that validates CSV and XLSX files against a JSON rules file and reports every problem with the row and column it came from (a missing column is reported on the header row; a row with the wrong number of cells is reported for the row, with no column).
 
 ## Why
 
@@ -69,7 +69,7 @@ Exit codes: 0 when the file is valid, 1 when there are invalid records, 2 for an
 
 ## Safety
 
-Values are read as text, so leading zeros are kept ("007"). XLSX files use the first worksheet only, and formulas are never evaluated: a cell starting with `=` is reported as `formula_not_allowed` with the formula text, and the other checks are skipped for that cell.
+CSV values and XLSX text cells are read as text, so leading zeros are kept ("007"). Numeric XLSX cells are converted from their stored value, so padding that comes only from a number format (a cell showing "007" that stores 7) is lost. XLSX files use the first worksheet only, and formulas are never evaluated: a cell starting with `=` is reported as `formula_not_allowed` with the formula text, and the other checks are skipped for that cell.
 
 CSV report export protects against spreadsheet formula injection: any field starting with `=`, `+`, `-`, `@`, a tab, or a carriage return gets a leading `'`. The trade-off is that a plain negative number is written as `'-2`.
 
