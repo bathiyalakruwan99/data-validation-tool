@@ -94,3 +94,7 @@ CI: `.github/workflows/tests.yml` runs the tests and the `--expect` self-check o
 ## Licence
 
 MIT — see LICENSE.
+
+## Learning guide
+
+[LEARNING.md](LEARNING.md) explains every source file, function, business rule and test for a reader new to Python.
