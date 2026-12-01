@@ -1,7 +1,7 @@
-"""Apply column rules to CSV string values.
+"""Apply column rules to CSV and XLSX string values.
 
-Missing required headers are reported once on row 1. Blank required cells
-skip every other rule. Integers allow an optional sign and ASCII digits.
+Missing required headers are reported once on row 1. Blank cells skip
+all checks except required. Integers allow an optional sign and ASCII digits.
 Numbers use signed decimal notation, and dates use ISO YYYY-MM-DD.
 Bounds apply to parseable numbers after any configured type check passes.
 Uniqueness compares exact strings and reports each occurrence after the
@@ -15,7 +15,7 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-from .readers import read_csv
+from .readers import read_file
 from .report import Report, ValidationError
 from .rules import Rules, load_rules
 
@@ -56,8 +56,9 @@ def _cell_errors(
     rules: Rules,
     seen: dict[str, dict[str, int]],
 ) -> Iterator[tuple[str, str]]:
-    if column in rules.required and not value.strip():
-        yield "required", "Value is required."
+    if not value.strip():
+        if column in rules.required:
+            yield "required", "Value is required."
         return
 
     type_name = rules.types.get(column)
@@ -88,9 +89,19 @@ def validate(file: str | Path, rules_file: str | Path) -> Report:
     report = Report(str(file), str(rules_file), records=0, errors=[])
     seen: dict[str, dict[str, int]] = {column: {} for column in rules.unique}
 
-    rows = read_csv(file)
+    reject_formulas = Path(file).suffix.lower() == ".xlsx"
+    rows = read_file(file)
     try:
-        _, header = next(rows, (1, []))
+        header_row, header = next(rows, (1, []))
+        if reject_formulas:
+            for index, value in enumerate(header, start=1):
+                if value.startswith("="):
+                    report.errors.append(
+                        ValidationError(
+                            None, header_row, None, index, "formula_not_allowed", value,
+                            "Formulas are not allowed.",
+                        )
+                    )
         for column in rules.required:
             if column not in header:
                 report.errors.append(
@@ -110,6 +121,14 @@ def validate(file: str | Path, rules_file: str | Path) -> Report:
                     )
                 )
             for index, (column, value) in enumerate(zip(header, cells), start=1):
+                if reject_formulas and value.startswith("="):
+                    report.errors.append(
+                        ValidationError(
+                            record, row, column, index, "formula_not_allowed", value,
+                            "Formulas are not allowed.",
+                        )
+                    )
+                    continue
                 for rule, reason in _cell_errors(column, value, record, rules, seen):
                     report.errors.append(
                         ValidationError(record, row, column, index, rule, value, reason)
