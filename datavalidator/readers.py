@@ -35,8 +35,8 @@ def read_file(
 
     rows = reader(path)
     try:
-        for record, row in enumerate(rows):
-            if record > max_rows:
+        for index_after_header, row in enumerate(rows):
+            if index_after_header > max_rows:
                 raise ValueError(f"Input exceeds max_rows ({max_rows} data rows).")
             yield row
     finally:
@@ -74,14 +74,16 @@ def read_xlsx(path: str | Path) -> Iterator[tuple[int, list[str]]]:
             try:
                 if not workbook.worksheets:
                     raise ValueError("XLSX file has no worksheets.")
-                last_row = 0
+                last_nonblank_row = 0
                 for row, values in enumerate(workbook.worksheets[0].values, start=1):
                     cells = [_xlsx_text(value) for value in values]
-                    if any(cells):
-                        for empty_row in range(last_row + 1, row):
-                            yield empty_row, [""] * len(cells)
-                        yield row, cells
-                        last_row = row
+                    # Wait for a nonblank row before filling gaps so trailing blanks are skipped.
+                    if not any(cells):
+                        continue
+                    for empty_row in range(last_nonblank_row + 1, row):
+                        yield empty_row, [""] * len(cells)
+                    yield row, cells
+                    last_nonblank_row = row
             finally:
                 workbook.close()
     except (BadZipFile, InvalidFileException, KeyError, ParseError) as exc:

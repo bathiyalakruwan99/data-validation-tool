@@ -47,7 +47,8 @@ class Rules:
     max_file_mb: Decimal = DEFAULT_MAX_FILE_MB
 
 
-class _JsonInteger(Decimal):
+# Remembers that JSON wrote 1 instead of 1.0 while keeping the exact Decimal value.
+class _JsonIntegerToken(Decimal):
     """Retain integer token identity while preserving decimal rule bounds."""
 
 
@@ -124,8 +125,9 @@ def _limits(config: dict) -> tuple[int, Decimal]:
     limits = config.get("limits", {})
     if not isinstance(limits, dict) or limits.keys() - {"max_rows", "max_file_mb"}:
         raise ValueError("limits must be an object with max_rows and/or max_file_mb")
-    max_rows = limits.get("max_rows", _JsonInteger(DEFAULT_MAX_ROWS))
-    if not isinstance(max_rows, _JsonInteger) or max_rows < 0:
+    max_rows = limits.get("max_rows", _JsonIntegerToken(DEFAULT_MAX_ROWS))
+    # The row limit requires integer syntax even when a value like 1.0 equals 1.
+    if not isinstance(max_rows, _JsonIntegerToken) or max_rows < 0:
         raise ValueError("limits.max_rows must be a nonnegative integer")
     max_file_mb = limits.get("max_file_mb", DEFAULT_MAX_FILE_MB)
     if not isinstance(max_file_mb, Decimal) or not max_file_mb.is_finite() or max_file_mb < 0:
@@ -136,10 +138,11 @@ def _limits(config: dict) -> tuple[int, Decimal]:
 def load_rules(path: str | Path) -> Rules:
     with open(path, encoding="utf-8") as source:
         try:
+            # Decimal keeps rule bounds exact, and the integer hook preserves integer syntax.
             config = json.load(
                 source,
                 parse_float=Decimal,
-                parse_int=_JsonInteger,
+                parse_int=_JsonIntegerToken,
                 parse_constant=_invalid_constant,
             )
         except (DecimalException, RecursionError) as exc:

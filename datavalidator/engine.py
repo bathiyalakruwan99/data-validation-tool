@@ -87,8 +87,10 @@ def _cross_field_errors(
             continue
         left_value = _comparison_value(left, rule)
         right_value = _comparison_value(right, rule)
+        if left_value is None or right_value is None:
+            continue
         compare, symbol = _COMPARISONS[rule.rule]
-        if left_value is not None and right_value is not None and not compare(left_value, right_value):
+        if not compare(left_value, right_value):
             yield ValidationError(
                 record, row, rule.left, left_index + 1, f"cross_field:{rule.rule}", left,
                 f"{rule.left} ({left}) must be {symbol} {rule.right} ({right})",
