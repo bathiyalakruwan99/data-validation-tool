@@ -1,0 +1,5 @@
+﻿record,row,column,column_index,rule,value,reason
+2,3,customer,2,required,,Value is required.
+3,4,quantity,3,minimum,'-2,Value must be at least 1.
+4,5,order_id,1,unique,ORD-001,Value first appeared in record 1.
+4,5,email,4,format:email,invalid-email,Expected an email address.

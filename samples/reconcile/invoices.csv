@@ -1,0 +1,8 @@
+order_id,invoice_total,currency
+O-001,10.21,USD
+O-002,5.12,CAD
+O-004,99.00,USD
+O-005,7.00,USD
+O-005,8.00,USD
+O-006,20.00,EUR
+O-007,0.300,USD

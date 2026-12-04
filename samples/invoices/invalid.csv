@@ -1,0 +1,7 @@
+invoice_id,quantity,unit_price,line_total,discount_percent,tax_rate,tax,invoice_total,currency,credit_note
+I-100,1,1.005,1.00,0,0.1,0.11,1.10,USD,false
+I-200,1,2,2.00,101,0.2,0.00,2.00,USD,false
+I-300,1,2,2.00,0,0,0.00,4.00,USD,false
+I-300,1,2,2.00,0,0,0.00,4.00,EUR,false
+I-400,-1,-2,2.00,0,0,0.00,2.00,USD,false
+I-500,oops,2,2.00,0,1.1,0.00,2.00,USD,yes

@@ -1,0 +1,14 @@
+{
+  "money": {
+    "invoice_id": "invoice_id",
+    "quantity": "quantity",
+    "unit_price": "unit_price",
+    "line_total": "line_total",
+    "discount_percent": "discount_percent",
+    "tax_rate": "tax_rate",
+    "tax": "tax",
+    "invoice_total": "invoice_total",
+    "currency": "currency",
+    "credit_note": "credit_note"
+  }
+}

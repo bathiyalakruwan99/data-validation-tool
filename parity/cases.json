@@ -1,0 +1,23 @@
+{
+  "note": "Each case runs `cli.py <args>`; {output} becomes parity/golden/<id>/output/report. stderr_match: exact = identical; prefix = TS stderr must start with stderr_prefix (OS wording differs between Python and Node). stdout is compared after CRLF->LF on both sides (goldens were recorded on Windows, where Python text stdout writes CRLF), except stdout_compare=bytes (CSV written as raw bytes: BOM and CRLF are part of the format). Output files are always compared byte for byte.",
+  "cases": [
+    {"id": "valid-csv-json", "args": ["validate", "samples/orders-valid.csv", "--rules", "samples/rules.json"], "stderr_match": "exact"},
+    {"id": "invalid-csv-json", "args": ["validate", "samples/orders-invalid.csv", "--rules", "samples/rules.json"], "stderr_match": "exact"},
+    {"id": "invalid-csv-csv", "args": ["validate", "samples/orders-invalid.csv", "--rules", "samples/rules.json", "--format", "csv"], "stderr_match": "exact", "stdout_compare": "bytes"},
+    {"id": "invalid-xlsx-json", "args": ["validate", "samples/orders-invalid.xlsx", "--rules", "samples/rules.json"], "stderr_match": "exact"},
+    {"id": "formula-xlsx-json", "args": ["validate", "samples/orders-formula.xlsx", "--rules", "samples/rules.json"], "stderr_match": "exact"},
+    {"id": "shipments-json", "args": ["validate", "samples/shipments.csv", "--rules", "samples/shipments-rules.json"], "stderr_match": "exact"},
+    {"id": "shipments-csv", "args": ["validate", "samples/shipments.csv", "--rules", "samples/shipments-rules.json", "--format", "csv"], "stderr_match": "exact", "stdout_compare": "bytes"},
+    {"id": "expect-match", "args": ["validate", "samples/orders-invalid.csv", "--rules", "samples/rules.json", "--expect", "samples/expected-errors.json"], "stderr_match": "exact"},
+    {"id": "expect-mismatch", "args": ["validate", "samples/orders-valid.csv", "--rules", "samples/rules.json", "--expect", "samples/expected-errors.json"], "stderr_match": "exact"},
+    {"id": "output-json", "args": ["validate", "samples/orders-invalid.csv", "--rules", "samples/rules.json", "--output", "{output}"], "stderr_match": "exact"},
+    {"id": "output-csv", "args": ["validate", "samples/orders-invalid.csv", "--rules", "samples/rules.json", "--format", "csv", "--output", "{output}"], "stderr_match": "exact"},
+    {"id": "expect-with-output", "args": ["validate", "samples/orders-invalid.csv", "--rules", "samples/rules.json", "--expect", "samples/expected-errors.json", "--output", "{output}"], "stderr_match": "exact"},
+    {"id": "err-missing-file", "args": ["validate", "samples/missing.csv", "--rules", "samples/rules.json"], "stderr_match": "prefix", "stderr_prefix": "error: "},
+    {"id": "err-missing-rules", "args": ["validate", "samples/orders-valid.csv", "--rules", "samples/missing-rules.json"], "stderr_match": "prefix", "stderr_prefix": "error: "},
+    {"id": "err-rules-not-object", "args": ["validate", "samples/orders-valid.csv", "--rules", "samples/expected-errors.json"], "stderr_match": "exact"},
+    {"id": "err-expect-not-list", "args": ["validate", "samples/orders-valid.csv", "--rules", "samples/rules.json", "--expect", "samples/rules.json"], "stderr_match": "exact"},
+    {"id": "err-no-command", "args": [], "stderr_match": "exact"},
+    {"id": "err-bad-format", "args": ["validate", "samples/orders-valid.csv", "--rules", "samples/rules.json", "--format", "xml"], "stderr_match": "exact"}
+  ]
+}

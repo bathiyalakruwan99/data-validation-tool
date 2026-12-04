@@ -8,3 +8,5 @@ htmlcov/
 reports/
 .env
 *.log
+node_modules/
+dist/

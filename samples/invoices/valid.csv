@@ -1,0 +1,8 @@
+invoice_id,quantity,unit_price,line_total,discount_percent,tax_rate,tax,invoice_total,currency,credit_note
+V-100,1,0.1,0.10,0,0,0.00,0.30,USD,false
+V-200,1,1.005,1.01,10,0.1,0.09,1.00,USD,false
+V-100,1,0.2,0.20,0,0,0.00,0.30,USD,false
+V-300,-1,1.005,-1.01,50,0.01,-0.01,-0.51,USD,true
+V-400,1,0.05,0.05,0,0.1,0.01,0.12,USD,false
+V-400,1,0.05,0.05,0,0.1,0.01,0.12,USD,false
+V-500,1,90071992547409931234567890.005,90071992547409931234567890.01,0,0,0,90071992547409931234567890.01,USD,false

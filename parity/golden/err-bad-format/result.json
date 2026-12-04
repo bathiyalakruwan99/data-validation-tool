@@ -1,0 +1,5 @@
+{
+  "exit_code": 2,
+  "stdout_b64": "",
+  "stderr": "argument --format: invalid choice: 'xml' (choose from 'json', 'csv')\n"
+}
