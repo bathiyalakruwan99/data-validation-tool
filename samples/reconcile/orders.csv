@@ -1,0 +1,8 @@
+order_id,order_total,currency
+O-001,10.20,USD
+O-002,5.10,USD
+O-003,7.00,EUR
+O-004,1.00,USD
+O-004,2.00,USD
+O-005,3.00,USD
+O-007,0.30,USD

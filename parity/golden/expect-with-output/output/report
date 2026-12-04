@@ -1,0 +1,45 @@
+{
+  "file": "samples/orders-invalid.csv",
+  "rules_file": "samples/rules.json",
+  "records": 4,
+  "valid": false,
+  "error_count": 4,
+  "errors": [
+    {
+      "record": 2,
+      "row": 3,
+      "column": "customer",
+      "column_index": 2,
+      "rule": "required",
+      "value": "",
+      "reason": "Value is required."
+    },
+    {
+      "record": 3,
+      "row": 4,
+      "column": "quantity",
+      "column_index": 3,
+      "rule": "minimum",
+      "value": "-2",
+      "reason": "Value must be at least 1."
+    },
+    {
+      "record": 4,
+      "row": 5,
+      "column": "order_id",
+      "column_index": 1,
+      "rule": "unique",
+      "value": "ORD-001",
+      "reason": "Value first appeared in record 1."
+    },
+    {
+      "record": 4,
+      "row": 5,
+      "column": "email",
+      "column_index": 4,
+      "rule": "format:email",
+      "value": "invalid-email",
+      "reason": "Expected an email address."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "left": "samples/reconcile/orders.csv",
+  "right": "samples/reconcile/invoices.csv",
+  "left_records": 7,
+  "right_records": 7,
+  "valid": false,
+  "error_count": 6,
+  "errors": [
+    {
+      "rule": "duplicate_key",
+      "side": "left",
+      "key": "O-004",
+      "record": 5,
+      "row": 6,
+      "column": "order_id",
+      "value": "O-004",
+      "right_column": null,
+      "right_value": null
+    },
+    {
+      "rule": "duplicate_key",
+      "side": "right",
+      "key": "O-005",
+      "record": 5,
+      "row": 6,
+      "column": "order_id",
+      "value": "O-005",
+      "right_column": null,
+      "right_value": null
+    },
+    {
+      "rule": "value_mismatch",
+      "side": "left",
+      "key": "O-002",
+      "record": 2,
+      "row": 3,
+      "column": "order_total",
+      "value": "5.10",
+      "right_column": "invoice_total",
+      "right_value": "5.12"
+    },
+    {
+      "rule": "value_mismatch",
+      "side": "left",
+      "key": "O-002",
+      "record": 2,
+      "row": 3,
+      "column": "currency",
+      "value": "USD",
+      "right_column": "currency",
+      "right_value": "CAD"
+    },
+    {
+      "rule": "missing_in_right",
+      "side": "left",
+      "key": "O-003",
+      "record": 3,
+      "row": 4,
+      "column": "order_id",
+      "value": "O-003",
+      "right_column": null,
+      "right_value": null
+    },
+    {
+      "rule": "missing_in_left",
+      "side": "right",
+      "key": "O-006",
+      "record": 6,
+      "row": 7,
+      "column": "order_id",
+      "value": "O-006",
+      "right_column": null,
+      "right_value": null
+    }
+  ]
+}

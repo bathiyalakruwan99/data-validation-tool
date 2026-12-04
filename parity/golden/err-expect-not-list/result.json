@@ -1,0 +1,5 @@
+{
+  "exit_code": 2,
+  "stdout_b64": "",
+  "stderr": "error: expected errors must be a JSON list\n"
+}

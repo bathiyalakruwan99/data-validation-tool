@@ -1,5 +1,7 @@
 # Learning guide: data-validation-tool
 
+> **Version note (2026-12-04):** this guide was written for the Python v1, kept at tag `v1-python`. The code is now TypeScript (`src/`, `test/`). The business rules below still hold (the port matches the Python v1 golden files), but the file and function names are those of the Python version. A TypeScript rewrite of this guide is planned.
+
 > How this guide was made: drafted with AI assistance from the code as of 2026-12-01, then checked by script (every `file:line` exists and is in range; every function and test named exists). If code and guide disagree, the code wins. Run the commands yourself while reading.
 
 Spreadsheets sent to data imports often break because of missing headers, blank required cells, duplicate IDs, wrong types, bad dates, or values that contradict another column. This command-line tool reads a CSV or XLSX file against a JSON rules file in one streaming pass and reports every problem with its exact record number, physical row, column, and reason. It outputs machine-readable JSON or CSV reports and returns standard exit codes (`0`, `1`, or `2`) so scripts and CI pipelines can pass or fail automatically.

@@ -12,16 +12,19 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        python-version: ["3.11", "3.14"]
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-node@v7
         with:
-          python-version: ${{ matrix.python-version }}
-          cache: pip
-      - run: pip install -r requirements.txt
-      - run: pytest -q
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - name: Unit tests (57 ported from Python v1 + money rules and reconcile)
+        run: npm test
+      - name: Golden parity with the Python v1 (18 cases)
+        run: npm run parity
       - name: Sample errors match the expected list
-        run: python cli.py validate samples/orders-invalid.csv --rules samples/rules.json --expect samples/expected-errors.json
+        run: node dist/src/cli.js validate samples/orders-invalid.csv --rules samples/rules.json --expect samples/expected-errors.json
+      - name: Invoice sample errors match the expected list
+        run: node dist/src/cli.js validate samples/invoices/invalid.csv --rules samples/invoices/rules.json --expect samples/invoices/expected-errors.json

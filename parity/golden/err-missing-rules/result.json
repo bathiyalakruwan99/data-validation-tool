@@ -1,0 +1,5 @@
+{
+  "exit_code": 2,
+  "stdout_b64": "",
+  "stderr": "error: [Errno 2] No such file or directory: 'samples/missing-rules.json'\n"
+}

@@ -1,0 +1,12 @@
+[
+  {"record": 1, "row": 2, "column": "line_total", "rule": "money:line_total"},
+  {"record": 1, "row": 2, "column": "tax", "rule": "money:tax"},
+  {"record": 1, "row": 2, "column": "invoice_total", "rule": "money:invoice_total"},
+  {"record": 2, "row": 3, "column": "discount_percent", "rule": "money:discount"},
+  {"record": 4, "row": 5, "column": "currency", "rule": "money:currency"},
+  {"record": 5, "row": 6, "column": "quantity", "rule": "money:negative"},
+  {"record": 5, "row": 6, "column": "unit_price", "rule": "money:negative"},
+  {"record": 6, "row": 7, "column": "quantity", "rule": "money:input"},
+  {"record": 6, "row": 7, "column": "tax_rate", "rule": "money:input"},
+  {"record": 6, "row": 7, "column": "credit_note", "rule": "money:input"}
+]

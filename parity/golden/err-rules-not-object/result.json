@@ -1,0 +1,5 @@
+{
+  "exit_code": 2,
+  "stdout_b64": "",
+  "stderr": "error: rules must be a JSON object\n"
+}
